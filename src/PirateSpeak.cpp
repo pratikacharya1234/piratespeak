@@ -6,22 +6,51 @@
 using namespace std;
 
 enum Choices {TRANSLATE = 1, ADD, QUIT};
-//TODO: Create a function called menu() it will take no parameters
-//      and the return type is int.
-//      In the function prompt the user to choose 1 of three menus. Translate, Add to
-//      Dictionary, or Quit.
 
-//TODO: Create the addWord() function. It takes no parameters and the return type
-//      is void.
-//      1) create a Pirate object
-//      2) prompt the user to enter a word in english
-//      3) prompt the user to enter the pirate translation
-//      4) call the object function called addToFile and pass both words as parameters
+int menu() {
+  int choice;
 
-//TODO: Create the translate() function. It takes no parameters and the return type is void
-//      1) create a Pirate object
-//      2) prompt the user to enter a word
-//      3) call the object function called translateWord and pass the word as a parameter
+  cout << "\nPirate Speak Menu\n";
+  cout << "1. Translate a word\n";
+  cout << "2. Add a new word\n";
+  cout << "3. Quit\n";
+  cout << "Enter your choice: ";
+  cin >> choice;
+
+  while (choice < TRANSLATE || choice > QUIT) {
+    cout << "Please enter 1, 2, or 3: ";
+    cin >> choice;
+  }
+
+  return choice;
+}
+
+void addWord() {
+  Pirate pirateDictionary;
+  string english;
+  string pirate;
+
+  cout << "Enter an English word: ";
+  cin >> english;
+
+  cout << "Enter the Pirate translation: ";
+  cin.ignore();
+  getline(cin, pirate);
+
+  pirateDictionary.addToFile(english, pirate);
+  cout << "Word added to dictionary.\n";
+}
+
+void translate() {
+  Pirate pirateDictionary;
+  string word;
+
+  cout << "Enter a word to translate: ";
+  cin >> word;
+
+  string translatedWord = pirateDictionary.translateWord(word);
+  cout << "Pirate version: " << translatedWord << "\n";
+}
 
 int main() {
   int choice;

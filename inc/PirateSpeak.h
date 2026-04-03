@@ -11,24 +11,51 @@ using namespace std;
 class Pirate {
     public:
         string translateWord(string word){
-            //TODO: Enter the path to the text file in the double quotes
-            ifstream fin("", ios::in);
-            string english, pirate;
+            ifstream fin("files/pirate.csv", ios::in);
+            if (!fin.is_open()) {
+                fin.open("pirate.csv", ios::in);
+            }
 
-            //TODO: The way that an ifstream works is that it reads everything in the 
-            //      csv file. 
-            //      1) Create a while loop that does not terminate until the file
-            //         has been read fully
-            //      2) using getline(), read the english word
-            //      3) using getline(), read the pirate word
-            //      4) if the english word equals the word that is being passed,
-            //         then close the file and return the pirate word
-            //      5) otherwise, close the file and just return the word being passed
+            if (!fin.is_open()) {
+                return word;
+            }
+
+            string line;
+            while (getline(fin, line)) {
+                size_t commaPos = line.find(',');
+                if (commaPos == string::npos) {
+                    continue;
+                }
+
+                string english = line.substr(0, commaPos);
+                string pirate = line.substr(commaPos + 1);
+
+                if (!pirate.empty() && pirate[0] == ' ') {
+                    pirate.erase(0, 1);
+                }
+
+                if (english == word) {
+                    fin.close();
+                    return pirate;
+                }
+            }
+
+            fin.close();
+            return word;
         }
 
         void addToFile(string english, string pirate){
-            //TODO: append the passed words to the csv file and close the file
-            //      remember to delimit the words with a comma
+            ofstream fout("files/pirate.csv", ios::app);
+            if (!fout.is_open()) {
+                fout.open("pirate.csv", ios::app);
+            }
+
+            if (!fout.is_open()) {
+                return;
+            }
+
+            fout << english << ", " << pirate << endl;
+            fout.close();
         }
 };
 #endif

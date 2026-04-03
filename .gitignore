@@ -4,6 +4,13 @@
 /.vs*
 /.idea*
 /cmake-build-debug*
+/CMakeFiles/
+/CMakeCache.txt
+/Makefile
+/cmake_install.cmake
+/PirateSpeak
+/src/PirateSpeak
+/.DS_Store
 CMakeSettings.json
 
 # Prerequisites
